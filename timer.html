@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Focus Timer — StillDesk</title>
+    <meta name="description" content="Working Pomodoro focus ring with smooth motion, synthesized desk chimes, ambient sound, tasks, and local session log." />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand-mark" href="./index.html">StillDesk</a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a class="nav-link" href="./index.html">Overview</a>
+          <a class="nav-link" href="./timer.html" aria-current="page">Timer</a>
+          <a class="nav-link" href="./science.html">Science</a>
+          <a class="nav-link" href="./about.html">About</a>
+        </nav>
+
+        <div class="header-action">
+          <a class="btn btn-secondary btn-sm" href="./science.html">Study Guide</a>
+          <button
+            id="menu-toggle"
+            class="menu-toggle"
+            type="button"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-drawer" class="mobile-drawer">
+        <nav aria-label="Mobile navigation">
+          <a href="./index.html">Overview</a>
+          <a href="./timer.html" aria-current="page">Timer</a>
+          <a href="./science.html">Science</a>
+          <a href="./about.html">About</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="timer-page-wrap">
+      <div id="timer-root" class="container" data-mode="focus">
+        <div class="timer-top-row">
+          <div>
+            <h1 class="page-title">Focus Desk</h1>
+            <div class="meta-line" style="margin-top: 6px;">
+              <span>Working Pomodoro ring</span>
+              <span aria-hidden="true">·</span>
+              <span>Saves completed blocks locally</span>
+            </div>
+          </div>
+
+          <button id="btn-desk-focus" class="btn btn-quiet btn-sm" type="button" aria-pressed="false">Focus View</button>
+        </div>
+
+        <div class="desk-grid">
+          <section class="timer-stage" aria-label="Pomodoro study timer">
+            <div id="completion-notice" class="completion-notice" role="status" aria-live="polite" hidden>
+              <span id="completion-notice-text"></span>
+              <button id="completion-notice-dismiss" class="btn btn-quiet btn-sm" type="button">Dismiss</button>
+            </div>
+
+            <div class="stage-mode-bar">
+              <div class="segmented" role="group" aria-label="Timer phase">
+                <button type="button" data-timer-mode="focus" aria-pressed="true">Focus</button>
+                <button type="button" data-timer-mode="short" aria-pressed="false">Short Break</button>
+                <button type="button" data-timer-mode="long" aria-pressed="false">Long Break</button>
+              </div>
+            </div>
+
+            <p class="active-task-banner">
+              Active task: <strong id="active-task-label">Choose or add a task on the right</strong>
+            </p>
+
+            <div class="pomodoro-ring-container">
+              <svg class="pomodoro-svg" viewBox="0 0 340 340" role="img" aria-label="Circular Pomodoro progress dial">
+                <circle class="ring-bezel" cx="170" cy="170" r="162"></circle>
+                <g id="ring-ticks" class="ring-ticks" aria-hidden="true"></g>
+                <circle class="ring-track" cx="170" cy="170" r="132"></circle>
+                <circle
+                  id="ring-progress"
+                  class="ring-progress"
+                  cx="170"
+                  cy="170"
+                  r="132"
+                  transform="rotate(-90 170 170)"
+                ></circle>
+                <g id="ring-marker" class="ring-marker-group" aria-hidden="true">
+                  <circle class="ring-marker-dot" cx="170" cy="38" r="9"></circle>
+                  <circle class="ring-marker-core" cx="170" cy="38" r="3.2"></circle>
+                </g>
+              </svg>
+
+              <div class="ring-center-readout">
+                <span id="ring-phase" class="ring-phase-label">Focus Block</span>
+                <span id="ring-time" class="ring-time-display tabular">25:00</span>
+                <span id="ring-substatus" class="ring-substatus">Ready when you are</span>
+              </div>
+            </div>
+
+            <div class="cycle-row">
+              <div id="cycle-dots" class="cycle-dots" aria-hidden="true"></div>
+              <span id="cycle-label" class="tabular">Block 1 of 4</span>
+            </div>
+
+            <div class="transport-controls">
+              <button id="btn-start-pause" class="btn btn-primary btn-lg" type="button" style="min-width: 132px;">Start</button>
+              <button id="btn-reset" class="btn btn-secondary btn-lg" type="button">Reset</button>
+              <button id="btn-skip" class="btn btn-quiet btn-lg" type="button">Skip Phase</button>
+            </div>
+
+            <div class="stage-toolbar">
+              <div class="preset-group" role="group" aria-label="Interval presets">
+                <button class="preset-btn is-active" type="button" data-preset="25-5-15">25 / 5</button>
+                <button class="preset-btn" type="button" data-preset="50-10-20">50 / 10</button>
+                <button class="preset-btn" type="button" data-preset="15-3-10">15 / 3</button>
+                <button
+                  id="btn-custom-toggle"
+                  class="preset-btn"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls="custom-settings"
+                >Custom</button>
+              </div>
+
+              <div class="audio-controls">
+                <label>
+                  <input id="toggle-chime" type="checkbox" checked />
+                  Bell chime
+                </label>
+
+                <label>
+                  <span class="sr-only">Ambient sound</span>
+                  <select id="ambient-select" class="inline-select" aria-label="Ambient desk sound">
+                    <option value="off">Sound: Off</option>
+                    <option value="rain">Sound: Soft Rain</option>
+                    <option value="hum">Sound: Quiet Room</option>
+                  </select>
+                </label>
+
+                <label>
+                  <span class="sr-only">Clock speed</span>
+                  <select id="speed-select" class="inline-select" aria-label="Clock speed">
+                    <option value="1">Speed: Real Time</option>
+                    <option value="60">Speed: Fast Preview (60×)</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
+            <div id="custom-settings" class="custom-settings-drawer" hidden>
+              <label class="slider-field">
+                <span class="slider-head">
+                  <span>Focus length</span>
+                  <strong id="val-focus" class="tabular">25 min</strong>
+                </span>
+                <input id="slider-focus" type="range" min="5" max="90" step="5" value="25" />
+              </label>
+
+              <label class="slider-field">
+                <span class="slider-head">
+                  <span>Short break</span>
+                  <strong id="val-short" class="tabular">5 min</strong>
+                </span>
+                <input id="slider-short" type="range" min="1" max="30" step="1" value="5" />
+              </label>
+
+              <label class="slider-field">
+                <span class="slider-head">
+                  <span>Long break</span>
+                  <strong id="val-long" class="tabular">15 min</strong>
+                </span>
+                <input id="slider-long" type="range" min="5" max="45" step="5" value="15" />
+              </label>
+            </div>
+
+            <p class="shortcut-note">
+              Shortcuts: <kbd>Space</kbd> start or pause · <kbd>R</kbd> reset · <kbd>F</kbd> focus view
+            </p>
+          </section>
+
+          <aside class="desk-rail" aria-label="Desk tasks and session log">
+            <section class="rail-panel">
+              <div class="rail-panel-head">
+                <h2>Desk Tasks</h2>
+                <span id="task-count" class="rail-count tabular">0 open</span>
+              </div>
+
+              <form id="task-form" class="task-form">
+                <label class="sr-only" for="task-input">Add a study task</label>
+                <input
+                  id="task-input"
+                  class="text-input"
+                  type="text"
+                  maxlength="100"
+                  placeholder="Write one focused task..."
+                  required
+                />
+                <button class="btn btn-primary btn-sm" type="submit">Add</button>
+              </form>
+
+              <ul id="task-list" class="task-list"></ul>
+              <p id="task-empty" class="empty-state">Add a chapter, exercise, or essay section. Click a task name to pin it under the dial.</p>
+            </section>
+
+            <section class="rail-panel">
+              <div class="rail-panel-head">
+                <h2>Today’s Log</h2>
+                <span id="log-summary" class="rail-count tabular">0 min today</span>
+              </div>
+
+              <ul id="log-list" class="log-list"></ul>
+              <p id="log-empty" class="empty-state">Completed blocks appear here automatically with timestamp and duration.</p>
+              <div style="margin-top: 12px;">
+                <button id="btn-clear-log" class="btn btn-quiet btn-sm" type="button" hidden>Clear Today’s Log</button>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-credits" aria-label="Equal project credits">
+            <span class="footer-credit-item">CMR School, Kundapally</span>
+            <span class="credit-sep" aria-hidden="true">·</span>
+            <a class="footer-credit-item footer-credit-link" href="https://oroindia.com" rel="noopener noreferrer">Powered by Oroindia.com</a>
+          </div>
+
+          <nav class="footer-nav" aria-label="Footer navigation">
+            <a href="./index.html">Overview</a>
+            <a href="./timer.html">Timer</a>
+            <a href="./science.html">Science</a>
+            <a href="./about.html">About</a>
+          </nav>
+        </div>
+
+        <div class="footer-bottom">
+          <span>StillDesk — Minimal Focus Desk &amp; Study Timer</span>
+          <span>Local browser storage · Zero accounts · Works offline once loaded</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About — StillDesk</title>
+    <meta name="description" content="About StillDesk, built equally by CMR School, Kundapally and Powered by Oroindia.com. Privacy notes, CSV export, and FAQ." />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand-mark" href="./index.html">StillDesk</a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a class="nav-link" href="./index.html">Overview</a>
+          <a class="nav-link" href="./timer.html">Timer</a>
+          <a class="nav-link" href="./science.html">Science</a>
+          <a class="nav-link" href="./about.html" aria-current="page">About</a>
+        </nav>
+
+        <div class="header-action">
+          <a class="btn btn-primary btn-sm" href="./timer.html">Open Timer</a>
+          <button
+            id="menu-toggle"
+            class="menu-toggle"
+            type="button"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-drawer" class="mobile-drawer">
+        <nav aria-label="Mobile navigation">
+          <a href="./index.html">Overview</a>
+          <a href="./timer.html">Timer</a>
+          <a href="./science.html">Science</a>
+          <a href="./about.html" aria-current="page">About</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="page-hero">
+        <div class="container">
+          <p class="kicker">Project partnership</p>
+          <h1 class="page-title">Created equally by school and technology partners</h1>
+          <p class="lead">
+            StillDesk is a quiet, browser-native study companion shaped around real classroom focus habits and lightweight web craftsmanship. No sign-ups, no ads, and no background trackers.
+          </p>
+        </div>
+      </section>
+
+      <section style="padding-bottom: clamp(40px, 5vw, 68px);">
+        <div class="container">
+          <div class="partner-grid" aria-label="Equal project partners">
+            <article class="partner-card">
+              <div>
+                <p class="partner-role">Academic &amp; Student Focus Partner</p>
+                <h2 class="partner-name">CMR School, Kundapally</h2>
+                <p>
+                  Guided the study-block rhythm, calm visual language, and distraction-free workflow so students can sit down for homework, exam revision, and reading sessions with clarity and steady discipline.
+                </p>
+              </div>
+              <div class="partner-foot">
+                CMR School, Kundapally · Student Focus Initiative
+              </div>
+            </article>
+
+            <article class="partner-card">
+              <div>
+                <p class="partner-role">Design &amp; Engineering Partner</p>
+                <h2 class="partner-name">Powered by Oroindia.com</h2>
+                <p>
+                  Built as a zero-dependency static web experience with high-precision ring motion, synthesized offline desk audio, responsive layouts, and private browser-only progress storage.
+                </p>
+              </div>
+              <div class="partner-foot">
+                <a class="footer-credit-link" href="https://oroindia.com" rel="noopener noreferrer">Powered by Oroindia.com</a> · Web Engineering
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-band">
+        <div class="container">
+          <div class="about-story-grid">
+            <div>
+              <p class="kicker">Design philosophy</p>
+              <h2 class="section-title">Calm software respects your attention</h2>
+              <p class="lead" style="margin-top: 14px;">
+                Most study tools compete for attention with streaks, pop-ups, and cluttered dashboards. StillDesk removes everything except the clock dial, the single task beneath it, and the quiet bell that ends the block.
+              </p>
+              <div class="principles-grid">
+                <div class="principle-item">
+                  <h3>Pure static files</h3>
+                  <p>Fast loading HTML, CSS, and vanilla JavaScript with relative links and zero build tools.</p>
+                </div>
+                <div class="principle-item">
+                  <h3>Built-in audio</h3>
+                  <p>Chimes and ambient sound are generated live via Web Audio so nothing relies on external streams.</p>
+                </div>
+                <div class="principle-item">
+                  <h3>Local by default</h3>
+                  <p>Every task, timer preset, and completed session remains strictly on your own device.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="photo-frame">
+              <img
+                src="./assets/about-library-desk.jpg"
+                alt="Sunlit school reading room with pale oak study tables beside tall windows overlooking green courtyard trees"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-band">
+        <div class="container">
+          <div class="data-panel">
+            <div style="max-width: 58ch;">
+              <p class="kicker" style="margin-bottom: 6px;">Your browser data</p>
+              <h2 class="section-title" style="font-size: 1.35rem;">Export or clear saved study history</h2>
+              <p id="about-data-summary" class="prose tabular" style="margin: 8px 0 0; font-size: 0.92rem;">0 saved sessions · 0 total focus minutes · 0 study tasks stored in this browser.</p>
+              <p id="data-status" class="photo-caption" role="status" aria-live="polite" style="margin: 8px 0 0;"></p>
+            </div>
+
+            <div class="data-actions">
+              <button id="btn-export-csv" class="btn btn-secondary" type="button">Export Log (CSV)</button>
+              <button id="btn-reset-data" class="btn btn-danger" type="button">Reset Local Data</button>
+
+              <div id="reset-confirm-box" class="reset-confirm-box" hidden>
+                <span style="font-size: 0.88rem; color: var(--danger); font-weight: 600;">Clear everything?</span>
+                <button id="btn-reset-yes" class="btn btn-danger btn-sm" type="button">Confirm</button>
+                <button id="btn-reset-cancel" class="btn btn-quiet btn-sm" type="button">Cancel</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-band">
+        <div class="container" style="max-width: 820px;">
+          <div style="margin-bottom: 20px;">
+            <p class="kicker">Practical notes</p>
+            <h2 class="section-title">Frequently asked questions</h2>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>Does StillDesk require an internet connection or login?</summary>
+              <p>No. Once opened, the timer, Pomodoro ring animation, Web Audio bell chimes, ambient sounds, task list, and session log all run directly inside your browser without any account or server.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Can I change the focus and break durations?</summary>
+              <p>Yes. On the Timer page, choose a quick preset (25 / 5, 50 / 10, or 15 / 3) or select Custom to slide Focus, Short Break, and Long Break durations to match your subject or class period.</p>
+            </details>
+            <details class="faq-item">
+              <summary>What is the Fast Preview speed option for?</summary>
+              <p>The speed selector lets students, teachers, or reviewers preview a full Pomodoro ring sweep and phase transition in seconds during demonstrations. Leave it on Real Time for everyday studying.</p>
+            </details>
+            <details class="faq-item">
+              <summary>How is my study progress stored?</summary>
+              <p>All tasks and completed sessions are saved locally using browser localStorage. You can export your log as a CSV spreadsheet or clear it at any time from the controls above.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-credits" aria-label="Equal project credits">
+            <span class="footer-credit-item">CMR School, Kundapally</span>
+            <span class="credit-sep" aria-hidden="true">·</span>
+            <a class="footer-credit-item footer-credit-link" href="https://oroindia.com" rel="noopener noreferrer">Powered by Oroindia.com</a>
+          </div>
+
+          <nav class="footer-nav" aria-label="Footer navigation">
+            <a href="./index.html">Overview</a>
+            <a href="./timer.html">Timer</a>
+            <a href="./science.html">Science</a>
+            <a href="./about.html">About</a>
+          </nav>
+        </div>
+
+        <div class="footer-bottom">
+          <span>StillDesk — Minimal Focus Desk &amp; Study Timer</span>
+          <span>Local browser storage · Zero accounts · Works offline once loaded</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

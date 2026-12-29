@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Science of Focus — StillDesk</title>
+    <meta name="description" content="Interactive attention curve model, study cadence schedule planner, and guided 4-7-8 breathing break from StillDesk." />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand-mark" href="./index.html">StillDesk</a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a class="nav-link" href="./index.html">Overview</a>
+          <a class="nav-link" href="./timer.html">Timer</a>
+          <a class="nav-link" href="./science.html" aria-current="page">Science</a>
+          <a class="nav-link" href="./about.html">About</a>
+        </nav>
+
+        <div class="header-action">
+          <a class="btn btn-primary btn-sm" href="./timer.html">Open Timer</a>
+          <button
+            id="menu-toggle"
+            class="menu-toggle"
+            type="button"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-drawer" class="mobile-drawer">
+        <nav aria-label="Mobile navigation">
+          <a href="./index.html">Overview</a>
+          <a href="./timer.html">Timer</a>
+          <a href="./science.html" aria-current="page">Science</a>
+          <a href="./about.html">About</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="page-hero">
+        <div class="container">
+          <div class="science-hero-grid">
+            <div>
+              <p class="kicker">Attention science · Study rhythms</p>
+              <h1 class="page-title">Why finite blocks outperform marathon studying</h1>
+              <p class="lead">
+                Sustained concentration behaves more like a sprint-and-recovery rhythm than a flat battery. Short, scheduled pauses help clear working-memory fatigue before errors pile up.
+              </p>
+            </div>
+
+            <div class="photo-frame">
+              <img
+                src="./assets/science-still-life.jpg"
+                alt="Overhead view of calm study tools on pale stone: glass hourglass, slate pebble, folded graph paper, brass ruler, and forest-green pencil"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-band">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="kicker">Interactive conceptual model</p>
+              <h2 class="section-title">Compare unbroken sessions against timed breaks</h2>
+            </div>
+
+            <div class="segmented" role="group" aria-label="Attention curve view">
+              <button type="button" data-curve-mode="compare" aria-pressed="true">Compare Both</button>
+              <button type="button" data-curve-mode="paced" aria-pressed="false">Timed Breaks</button>
+              <button type="button" data-curve-mode="unbroken" aria-pressed="false">Unbroken</button>
+            </div>
+          </div>
+
+          <div class="curve-sandbox">
+            <div class="chart-frame">
+              <svg id="attention-curve-svg" viewBox="0 0 640 250" role="img" aria-label="Illustrative attention curve comparing unbroken study with 25/5 timed break cycles">
+                <!-- Horizontal grid lines -->
+                <line x1="52" y1="24" x2="612" y2="24" stroke="var(--line)" stroke-width="1"></line>
+                <line x1="52" y1="72.5" x2="612" y2="72.5" stroke="var(--line)" stroke-width="1" stroke-dasharray="4 4"></line>
+                <line x1="52" y1="121" x2="612" y2="121" stroke="var(--line)" stroke-width="1" stroke-dasharray="4 4"></line>
+                <line x1="52" y1="169.5" x2="612" y2="169.5" stroke="var(--line)" stroke-width="1" stroke-dasharray="4 4"></line>
+                <line x1="52" y1="218" x2="612" y2="218" stroke="var(--line-strong)" stroke-width="1.2"></line>
+
+                <!-- Y-axis labels -->
+                <text x="44" y="28" text-anchor="end" font-size="11" fill="var(--ink-soft)">100%</text>
+                <text x="44" y="76.5" text-anchor="end" font-size="11" fill="var(--ink-soft)">80%</text>
+                <text x="44" y="125" text-anchor="end" font-size="11" fill="var(--ink-soft)">60%</text>
+                <text x="44" y="173.5" text-anchor="end" font-size="11" fill="var(--ink-soft)">40%</text>
+                <text x="44" y="222" text-anchor="end" font-size="11" fill="var(--ink-soft)">20%</text>
+
+                <!-- X-axis labels -->
+                <text x="52" y="240" text-anchor="start" font-size="11" fill="var(--ink-soft)">0 min</text>
+                <text x="332" y="240" text-anchor="middle" font-size="11" fill="var(--ink-soft)">Mid-session</text>
+                <text id="curve-x-end" x="612" y="240" text-anchor="end" font-size="11" fill="var(--ink-soft)">90 min</text>
+
+                <!-- Dynamic shaded break bands -->
+                <g id="curve-break-bands"></g>
+
+                <!-- Curves -->
+                <path id="curve-path-unbroken" fill="none" stroke="#8a5a44" stroke-width="2.5" stroke-dasharray="6 5"></path>
+                <path id="curve-path-paced" fill="none" stroke="var(--focus)" stroke-width="3" stroke-linecap="round"></path>
+
+                <!-- End markers -->
+                <circle id="curve-marker-unbroken" cx="612" cy="150" r="5" fill="var(--surface)" stroke="#8a5a44" stroke-width="2.2"></circle>
+                <circle id="curve-marker-paced" cx="612" cy="60" r="5.5" fill="var(--focus)" stroke="var(--surface)" stroke-width="2"></circle>
+              </svg>
+
+              <div class="chart-legend">
+                <span class="legend-item">
+                  <span class="legend-swatch" style="background: var(--focus);"></span>
+                  25 min focus / 5 min break rhythm
+                </span>
+                <span class="legend-item">
+                  <span class="legend-swatch" style="background: #8a5a44;"></span>
+                  Uninterrupted session
+                </span>
+                <span class="legend-item">
+                  <span class="legend-swatch" style="background: rgba(46, 89, 112, 0.35); height: 8px;"></span>
+                  Short recovery pause
+                </span>
+              </div>
+            </div>
+
+            <div class="curve-controls">
+              <label class="slider-field">
+                <span class="slider-head">
+                  <span>Study window</span>
+                  <strong id="curve-duration-val" class="tabular">90 min</strong>
+                </span>
+                <input id="curve-duration" type="range" min="15" max="120" step="5" value="90" />
+              </label>
+
+              <div class="curve-readout">
+                <p id="curve-metric" class="curve-readout-metric tabular">83% with 3 breaks</p>
+                <p id="curve-advice">This illustrative model compares continuous study against timed 5-minute resets across 90 minutes.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-band">
+        <div class="container">
+          <div style="margin-bottom: 24px;">
+            <p class="kicker">Core study principles</p>
+            <h2 class="section-title">Three habits built into StillDesk</h2>
+          </div>
+
+          <div>
+            <article class="research-row">
+              <div class="research-index tabular">01 · Cadence</div>
+              <div class="research-body">
+                <h3>The Pomodoro Timebox (25 / 5)</h3>
+                <p>Large assignments trigger postponement because the finish line feels vague. Committing to just 25 minutes lowers resistance to starting, while a hard bell signals permission to rest without guilt.</p>
+              </div>
+            </article>
+
+            <article class="research-row">
+              <div class="research-index tabular">02 · Recovery</div>
+              <div class="research-body">
+                <h3>Off-Screen Consolidation</h3>
+                <p>Memory strengthens during quiet intervals between active effort. Scrolling a phone during a 5-minute break keeps attention pathways overloaded; standing, hydrating, or looking across the room genuinely resets them.</p>
+              </div>
+            </article>
+
+            <article class="research-row">
+              <div class="research-index tabular">03 · Environment</div>
+              <div class="research-body">
+                <h3>Single-Cue Desk Rituals</h3>
+                <p>Using the same calm layout, sound setting, and pinned single task each day trains your mind to associate opening the desk with focused work rather than switching between browser tabs.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-band">
+        <div class="container">
+          <div class="science-tools-grid">
+            <section class="tool-panel" aria-label="Study block schedule generator">
+              <p class="kicker">Session planner</p>
+              <h2 class="section-title" style="font-size: 1.45rem;">Build a desk timetable</h2>
+              <p class="prose" style="margin: 8px 0 0; font-size: 0.92rem;">Pick how long you plan to study and StillDesk maps out balanced focus and recovery blocks.</p>
+
+              <div class="planner-controls">
+                <label class="field-label">
+                  Total time
+                  <select id="plan-hours" class="inline-select">
+                    <option value="1">1 hour</option>
+                    <option value="2" selected>2 hours</option>
+                    <option value="3">3 hours</option>
+                    <option value="4">4 hours</option>
+                  </select>
+                </label>
+
+                <label class="field-label">
+                  Rhythm
+                  <select id="plan-cadence" class="inline-select">
+                    <option value="25-5-15" selected>25 / 5 min</option>
+                    <option value="45-10-20">45 / 10 min</option>
+                    <option value="50-10-20">50 / 10 min</option>
+                  </select>
+                </label>
+
+                <label class="field-label">
+                  Start time
+                  <input id="plan-start" class="inline-select tabular" type="time" value="16:00" />
+                </label>
+              </div>
+
+              <div style="overflow-x: auto;">
+                <table class="schedule-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Time</th>
+                      <th scope="col">Block</th>
+                      <th scope="col">Length</th>
+                    </tr>
+                  </thead>
+                  <tbody id="plan-tbody"></tbody>
+                </table>
+              </div>
+
+              <div style="margin-top: 20px;">
+                <a id="plan-launch-link" class="btn btn-primary btn-sm" href="./timer.html?mode=focus&focus=25&short=5&long=15">Load rhythm in Timer</a>
+              </div>
+            </section>
+
+            <section class="tool-panel" aria-label="Guided 4-7-8 breathing break">
+              <div class="breath-stage">
+                <p class="kicker">Break reset</p>
+                <h2 class="section-title" style="font-size: 1.45rem;">4-7-8 Breath Guide</h2>
+
+                <div class="breath-circle-wrap" aria-hidden="true">
+                  <div class="breath-ring-outer"></div>
+                  <div id="breath-orb" class="breath-orb"></div>
+                </div>
+
+                <p id="breath-label" class="breath-label tabular">Ready to reset</p>
+                <p id="breath-sub" class="breath-sub">One calm 4-7-8 cycle takes 19 seconds.</p>
+                <button id="btn-breath-toggle" class="btn btn-secondary" type="button">Start Breath Guide</button>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-credits" aria-label="Equal project credits">
+            <span class="footer-credit-item">CMR School, Kundapally</span>
+            <span class="credit-sep" aria-hidden="true">·</span>
+            <a class="footer-credit-item footer-credit-link" href="https://oroindia.com" rel="noopener noreferrer">Powered by Oroindia.com</a>
+          </div>
+
+          <nav class="footer-nav" aria-label="Footer navigation">
+            <a href="./index.html">Overview</a>
+            <a href="./timer.html">Timer</a>
+            <a href="./science.html">Science</a>
+            <a href="./about.html">About</a>
+          </nav>
+        </div>
+
+        <div class="footer-bottom">
+          <span>StillDesk — Minimal Focus Desk &amp; Study Timer</span>
+          <span>Local browser storage · Zero accounts · Works offline once loaded</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
